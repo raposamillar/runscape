@@ -1,0 +1,51 @@
+Copyright (c) 2024–2026 Lisa Raposa Millar. All rights reserved.
+
+RunScape, including its source code, design, logo, graphics, and written
+content, is proprietary. No license is granted to copy, modify, distribute,
+publish, sublicense, or create derivative works from any part of this
+application, in whole or in part, without prior written permission from the
+copyright holder.
+
+Viewing this repository on GitHub does not grant any rights beyond those
+required by GitHub's Terms of Service.
+
+For permission requests, contact: lisa.raposamillar@gmail.com
+
+
+THIRD-PARTY MATERIAL
+
+The following material is not owned by the copyright holder and remains
+subject to its own terms:
+
+- Map data and route directions are derived from OpenStreetMap data,
+  © OpenStreetMap contributors, available under the Open Database License
+  (ODbL): https://www.openstreetmap.org/copyright
+
+- Embedded route maps are provided by On The Go Map:
+  https://onthegomap.com/terms/
+
+- Weather data is provided by Open-Meteo (CC BY 4.0): https://open-meteo.com
+
+- Red Hat Display and Red Hat Mono fonts are loaded from Google Fonts under
+  the SIL Open Font License 1.1.
+
+- Some interface icons are based on Lucide (https://lucide.dev), used under
+  the ISC License:
+
+    ISC License
+
+    Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as
+    part of Feather (MIT). All other copyright (c) for Lucide are held by
+    Lucide Contributors 2022.
+
+    Permission to use, copy, modify, and/or distribute this software for any
+    purpose with or without fee is hereby granted, provided that the above
+    copyright notice and this permission notice appear in all copies.
+
+    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+    WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+    MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+    ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+    WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+    ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
+    IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
