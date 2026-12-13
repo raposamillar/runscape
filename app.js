@@ -1201,22 +1201,56 @@
     }
     sessionStorage.setItem("runscape:splash", "1");
     const word = el.querySelector(".splash__word");
+    const pauseBtn = el.querySelector('[data-splash="pause"]');
     const frames = ["Discover.", "Discover..", "Discover...", "Connect.", "Connect..", "Connect...", "Run.", "Run..", "Run..."];
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behind = [...el.parentElement.children].filter((c) => c !== el && c !== toastEl && !c.inert);
+    behind.forEach((c) => (c.inert = true));
     let i = 0;
-    const done = () => {
-      clearInterval(timer);
-      el.classList.add("is-done");
-      setTimeout(() => el.remove(), 600);
+    let timer = null;
+    let paused = false;
+
+    const play = () => {
+      timer = reduced
+        ? setTimeout(done, 1500)
+        : setInterval(() => {
+            i++;
+            if (i > frames.length) return done();
+            if (i < frames.length) word.textContent = frames[i];
+          }, 750);
     };
-    const timer = reduced
-      ? setTimeout(done, 900)
-      : setInterval(() => {
-          i++;
-          if (i >= frames.length) return done();
-          word.textContent = frames[i];
-        }, 280);
-    el.addEventListener("click", done, { once: true });
+    const stop = () => {
+      clearInterval(timer);
+      clearTimeout(timer);
+    };
+    const togglePause = () => {
+      paused = !paused;
+      if (paused) stop();
+      else play();
+      el.classList.toggle("is-paused", paused);
+      pauseBtn.querySelector("use").setAttribute("href", paused ? "#i-play" : "#i-pause");
+      pauseBtn.querySelector("span").textContent = paused ? "Play" : "Pause";
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") done();
+    };
+    function done() {
+      stop();
+      document.removeEventListener("keydown", onKey);
+      const hadFocus = el.contains(document.activeElement);
+      behind.forEach((c) => (c.inert = false));
+      el.classList.add("is-done");
+      if (hadFocus) view.querySelector("h1")?.focus({ preventScroll: true });
+      setTimeout(() => el.remove(), 600);
+    }
+
+    el.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-splash]");
+      if (btn?.dataset.splash === "pause") togglePause();
+      else if (!paused || btn) done();
+    });
+    document.addEventListener("keydown", onKey);
+    play();
   }
 
   splash();
