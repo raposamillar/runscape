@@ -3,7 +3,7 @@
 ## Description
 A collection of routes used by a local group of runners in Etobicoke, Ontario, Canada.  
 
-RunScape is the mobile-first successor to the original Running Routes web app, styled after the [RunScape mobile app design in Figma](https://vimeo.com/1074721034).
+RunScape is the mobile-first successor to the original Running Routes web app.
 
 ## Features
 - App-style layout with a bottom tab bar, slide-out menu, and splash screen
